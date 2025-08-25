@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Entrar - Cursos Online</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link rel="icon" type="image/png" href="https://e7.pngegg.com/pngimages/797/100/png-clipart-course-training-class-professional-certification-education-courses-miscellaneous-angle.png">
+</head>
+<body>
+    <div class="conteudo conteudo-login">
+        <h1>Acesso à Plataforma</h1>
+        <form action="/entrar" method="POST">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required>
+            
+            <label for="senha">Senha</label>
+            <input type="password" id="senha" name="senha" required>
+            
+            <% if (erro) { %>
+                <p class="mensagem-erro"><%= erro %></p>
+            <% } %>
+
+            <button type="submit" class="botao">Entrar</button>
+        </form>
+    </div>
+</body>
+</html>

@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><%= curso.nome %></title>
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link rel="icon" type="image/png" href="https://e7.pngegg.com/pngimages/797/100/png-clipart-course-training-class-professional-certification-education-courses-miscellaneous-angle.png">
+</head>
+<body>
+    <header>
+    <h1>Detalhes do Curso</h1>
+    <a href="/" class="botao botao-voltar">Voltar</a>
+    <a href="/sair" class="botao botao-sair">Sair</a>
+</header>
+    <div class="conteudo">
+        <div class="detalhes-curso">
+    
+    <div class="detalhes-curso-conteudo">
+        <h2><%= curso.nome %></h2>
+        <p><%= curso.descricao %></p>
+        <ul>
+            <li><strong>Professor(a):</strong> <%= curso.instrutor %></li>
+            <li><strong>Carga Horária:</strong> <%= curso.cargaHoraria %> horas</li>
+            <li><strong>Nível:</strong> <%= curso.nivel %></li>
+            <li><strong>Vagas Restantes:</strong> <%= curso.vagas %></li>
+        </ul>
+
+        <div class="secao-compra">
+
+    <div class="compra-info">
+        <div>
+            <label for="quantidade">Quantas vagas você quer?</label>
+            <input type="number" id="quantidade" value="1" min="1" max="<%= curso.vagas %>">
+        </div>
+        
+        <p class="preco-detalhe" data-preco="<%= curso.preco %>">
+            Preço por vaga: R$ <%= curso.preco.toFixed(2).replace('.', ',') %>
+        </p>
+
+        <div class="total">
+            <h3>Valor Total: R$ <span id="valor-total"><%= curso.preco.toFixed(2).replace('.', ',') %></span></h3>
+        </div>
+    </div>
+
+    <button class="botao botao-comprar">Confirmar Compra</button>
+
+</div>
+    </div>
+
+    <div class="detalhes-curso-imagem">
+        <img class="imagem-curso-detalhe" src="<%= curso.imagem %>" alt="Imagem do curso <%= curso.nome %>">
+    </div>
+
+</div>
+    </div>
+    
+    <script src="/js/logica.js"></script>
+
+</body>
+</html>

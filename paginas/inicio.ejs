@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cursos Online</title>
+    <link rel="stylesheet" href="/css/estilos.css">
+    <link rel="icon" type="image/png" href="https://e7.pngegg.com/pngimages/797/100/png-clipart-course-training-class-professional-certification-education-courses-miscellaneous-angle.png">
+</head>
+<body>
+    <header>
+    <h1>Cursos Disponíveis</h1>
+
+    <% if (typeof usuario !== 'undefined' && usuario) { %>
+        <a href="/sair" class="botao botao-sair-principal">Sair</a>
+    <% } else { %>
+        <a href="/entrar" class="botao botao-logar-principal">Logar</a>
+    <% } %>
+</header>
+    <div class="conteudo">
+        <div class="grade-cursos">
+            <% cursos.forEach(curso => { %>
+                <div class="cartao-curso">
+                    <img class="imagem-curso" src="<%= curso.imagem %>" alt="Imagem do curso <%= curso.nome %>">
+                    <h2><%= curso.nome %></h2>
+                    <p><strong>Início:</strong> <%= curso.dataInicio %></p>
+                    <p><strong>Duração:</strong> <%= curso.duracao %></p>
+                    <p class="preco">R$ <%= curso.preco.toFixed(2).replace('.', ',') %></p>
+                    <a href="/curso/<%= curso.id %>" class="botao">Ver Detalhes</a>
+                </div>
+            <% }); %>
+        </div>
+    </div>
+</body>
+</html>
